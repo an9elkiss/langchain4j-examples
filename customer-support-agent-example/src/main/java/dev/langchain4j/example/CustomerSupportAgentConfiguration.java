@@ -24,7 +24,6 @@ import org.springframework.core.io.ResourceLoader;
 import java.io.IOException;
 
 import static dev.langchain4j.data.document.loader.FileSystemDocumentLoader.loadDocument;
-import static dev.langchain4j.model.openai.OpenAiChatModelName.GPT_4_O_MINI;
 
 @Configuration
 public class CustomerSupportAgentConfiguration {
@@ -91,6 +90,7 @@ public class CustomerSupportAgentConfiguration {
 
     @Bean
     TokenCountEstimator tokenCountEstimator() {
-        return new OpenAiTokenCountEstimator(GPT_4_O_MINI);
+        // DeepSeek 使用类似 GPT 的分词器，使用通用的 OpenAI 分词器
+        return new OpenAiTokenCountEstimator("deepseek-chat");
     }
 }
