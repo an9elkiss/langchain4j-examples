@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalTime;
 
+@Slf4j
 @Component
 public class AssistantTools {
 
@@ -15,6 +16,7 @@ public class AssistantTools {
     @Tool
     @Observed
     public String currentTime() {
+        log.info("tool Current time");
         return LocalTime.now().toString();
     }
 }
