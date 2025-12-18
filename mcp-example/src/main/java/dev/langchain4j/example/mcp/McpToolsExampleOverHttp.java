@@ -30,14 +30,15 @@ public class McpToolsExampleOverHttp {
     public static void main(String[] args) throws Exception {
 
         ChatModel model = OpenAiChatModel.builder()
-                .apiKey(System.getenv("OPENAI_API_KEY"))
-                .modelName("gpt-4o-mini")
+                .apiKey(System.getenv("DEEPSEEK_API_KEY"))
+                .modelName("deepseek-chat")
+                .baseUrl("https://api.deepseek.com")
                 .logRequests(true)
                 .logResponses(true)
                 .build();
 
         McpTransport transport = new HttpMcpTransport.Builder()
-                .sseUrl("http://localhost:3001/sse")
+                .sseUrl("https://mcp.amap.com/sse?key="+System.getenv("GAODE_API_KEY"))
                 .timeout(Duration.ofSeconds(60))
                 .logRequests(true)
                 .logResponses(true)
