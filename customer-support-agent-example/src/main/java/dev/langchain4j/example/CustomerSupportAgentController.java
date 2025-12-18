@@ -20,8 +20,11 @@ public class CustomerSupportAgentController {
 
     private final CustomerSupportAgent customerSupportAgent;
 
-    public CustomerSupportAgentController(CustomerSupportAgent customerSupportAgent) {
+    private final Bot bot;
+
+    public CustomerSupportAgentController(CustomerSupportAgent customerSupportAgent, Bot bot) {
         this.customerSupportAgent = customerSupportAgent;
+        this.bot = bot;
     }
 
     @Operation(
@@ -81,5 +84,11 @@ public class CustomerSupportAgentController {
     ) {
         Result<String> result = customerSupportAgent.answer(sessionId, userMessage);
         return result.content();
+    }
+
+    @GetMapping(value = "/bot", produces = MediaType.TEXT_PLAIN_VALUE)
+    public String bot(@RequestParam String userMessage){
+        String result = bot.chat(userMessage);
+        return result;
     }
 }
