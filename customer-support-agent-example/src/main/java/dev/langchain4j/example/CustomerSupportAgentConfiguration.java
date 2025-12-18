@@ -90,7 +90,7 @@ public class CustomerSupportAgentConfiguration {
 
     @Bean
     TokenCountEstimator tokenCountEstimator() {
-        // DeepSeek 使用类似 GPT 的分词器，使用通用的 OpenAI 分词器
-        return new OpenAiTokenCountEstimator("deepseek-chat");
+        // DeepSeek 使用类似 GPT 的分词器，使用 GPT-3.5-turbo 的分词器作为兼容选项
+        return new OpenAiTokenCountEstimator("gpt-3.5-turbo");
     }
 }
