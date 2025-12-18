@@ -8,6 +8,7 @@ import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.memory.chat.ChatMemoryProvider;
 import dev.langchain4j.memory.chat.TokenWindowChatMemory;
 import dev.langchain4j.model.TokenCountEstimator;
+import dev.langchain4j.model.chat.listener.ChatModelListener;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.embedding.onnx.allminilml6v2.AllMiniLmL6V2EmbeddingModel;
 import dev.langchain4j.model.openai.OpenAiTokenCountEstimator;
@@ -92,5 +93,11 @@ public class CustomerSupportAgentConfiguration {
     TokenCountEstimator tokenCountEstimator() {
         // DeepSeek 使用类似 GPT 的分词器，使用 GPT-3.5-turbo 的分词器作为兼容选项
         return new OpenAiTokenCountEstimator("gpt-3.5-turbo");
+    }
+
+    @Bean
+    ChatModelListener chatModelListener() {
+        // 注册自定义的聊天模型监听器，用于监控和记录所有聊天模型交互
+        return new CustomerSupportChatModelListener();
     }
 }
