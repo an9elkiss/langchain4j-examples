@@ -9,7 +9,7 @@ import dev.langchain4j.mcp.McpToolProvider;
 import dev.langchain4j.mcp.client.DefaultMcpClient;
 import dev.langchain4j.mcp.client.McpClient;
 import dev.langchain4j.mcp.client.transport.McpTransport;
-import dev.langchain4j.mcp.client.transport.http.HttpMcpTransport;
+import dev.langchain4j.mcp.client.transport.http.StreamableHttpMcpTransport;
 import dev.langchain4j.memory.chat.ChatMemoryProvider;
 import dev.langchain4j.memory.chat.TokenWindowChatMemory;
 import dev.langchain4j.model.TokenCountEstimator;
@@ -17,6 +17,8 @@ import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.listener.ChatModelListener;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.embedding.onnx.allminilml6v2.AllMiniLmL6V2EmbeddingModel;
+import dev.langchain4j.http.client.spring.restclient.SpringRestClientBuilder;
+import org.springframework.web.client.RestClient;
 import dev.langchain4j.model.openai.OpenAiChatModel;
 import dev.langchain4j.model.openai.OpenAiTokenCountEstimator;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
@@ -114,16 +116,28 @@ public class CustomerSupportAgentConfiguration {
 
     @Bean
     Bot bot(){
+        // 明确指定使用 Spring RestClient 来避免冲突
+        SpringRestClientBuilder httpClientBuilder = new SpringRestClientBuilder();
+        httpClientBuilder = httpClientBuilder.restClientBuilder(RestClient.builder());
+        
         ChatModel model = OpenAiChatModel.builder()
                 .apiKey(System.getenv("DEEPSEEK_API_KEY"))
                 .modelName("deepseek-chat")
                 .baseUrl("https://api.deepseek.com")
+                .httpClientBuilder(httpClientBuilder)
                 .logRequests(true)
                 .logResponses(true)
                 .build();
 
-        McpTransport transport = new HttpMcpTransport.Builder()
-                .sseUrl("https://mcp.amap.com/sse?key="+System.getenv("GAODE_API_KEY"))
+//        McpTransport transport = new HttpMcpTransport.Builder()
+//                .sseUrl("https://mcp.amap.com/sse?key="+System.getenv("GAODE_API_KEY"))
+//                .timeout(Duration.ofSeconds(60))
+//                .logRequests(true)
+//                .logResponses(true)
+//                .build();
+
+        McpTransport transport = new StreamableHttpMcpTransport.Builder()
+                .url("https://mcp.api-inference.modelscope.net/a080bd78842844/mcp")
                 .timeout(Duration.ofSeconds(60))
                 .logRequests(true)
                 .logResponses(true)
