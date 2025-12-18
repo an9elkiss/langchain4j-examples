@@ -9,30 +9,10 @@
         </encoder>
     </appender>
 
-    <!-- 文件输出配置（可选） -->
-    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>logs/customer-support-agent.log</file>
-        <encoder>
-            <!-- 文件日志格式：包含完整的类名和行号 -->
-            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50}:%line - %msg%n</pattern>
-            <charset>UTF-8</charset>
-        </encoder>
-        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <!-- 按天滚动 -->
-            <fileNamePattern>logs/customer-support-agent.%d{yyyy-MM-dd}.log</fileNamePattern>
-            <!-- 保留30天的日志 -->
-            <maxHistory>30</maxHistory>
-        </rollingPolicy>
-    </appender>
-
-    <!-- 针对CustomerSupportChatModelListener的特殊配置 -->
-    <logger name="dev.langchain4j.example.CustomerSupportChatModelListener" level="INFO" additivity="false">
+    <!-- LangChain4j框架日志 - 添加 additivity="false" 防止重复输出 -->
+    <logger name="dev.langchain4j" level="DEBUG" additivity="false">
         <appender-ref ref="CONSOLE"/>
-        <appender-ref ref="FILE"/>
     </logger>
-
-    <!-- LangChain4j框架日志 -->
-    <logger name="dev.langchain4j" level="DEBUG"/>
 
     <!-- Spring框架日志 -->
     <logger name="org.springframework" level="INFO"/>
@@ -40,6 +20,5 @@
     <!-- 根日志配置 -->
     <root level="INFO">
         <appender-ref ref="CONSOLE"/>
-        <appender-ref ref="FILE"/>
     </root>
 </configuration>
